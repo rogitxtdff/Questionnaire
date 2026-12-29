@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="description" content="آزمون کوتاه ۱۰ سوالی مبانی تعمیرات تخصصی سخت‌افزار لپ‌تاپ — پایان ارائه">
+<meta name="robots" content="noindex, nofollow">
+<title>آزمون مبانی تعمیرات لپ‌تاپ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070d'/%3E%3Crect x='14' y='14' width='36' height='24' rx='4' fill='none' stroke='%2363b3ff' stroke-width='4'/%3E%3Cpath d='M8 44h48l-4 6H12z' fill='%2363b3ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-screen="start">
+
+<!-- background fx (same language as the presentation) -->
+<div class="fx" aria-hidden="true">
+  <div class="fx-grid"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="vig"></div>
+</div>
+
+<div class="progress" id="progressBar" role="progressbar" aria-label="پیشرفت آزمون" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3.5" y="4.5" width="17" height="11" rx="2"></rect>
+        <path d="M2 19h20l-1.6 2H3.6L2 19z" fill="currentColor" stroke="none"></path>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>آزمون مبانی تعمیرات لپ‌تاپ</strong>
+      <small>ارائه تخصصی سخت‌افزار لپ‌تاپ</small>
+    </span>
+  </div>
+  <div class="kicker step-pill" id="stepPill">آزمون ۱۰ سوالی</div>
+</header>
+
+<main id="app">
+
+  <!-- ============================ START ============================ -->
+  <section class="screen" id="screen-start" aria-labelledby="startTitle">
+    <div class="panel start-panel">
+      <div class="kicker">آزمون کوتاه • ۱۰ سوال چهارگزینه‌ای</div>
+      <h1 id="startTitle">آزمون مبانی تعمیرات لپ‌تاپ</h1>
+      <p class="lead">برای شروع، مشخصات خود را وارد کنید. هر سوال ۱ نمره دارد و نمره نهایی شما از ۱۰ محاسبه و ثبت می‌شود.</p>
+      <div class="rule"></div>
+
+      <form id="startForm" novalidate autocomplete="off">
+        <div class="field">
+          <label for="inputCode">کد دانشجویی</label>
+          <input id="inputCode" name="code" type="text" inputmode="numeric" dir="ltr" placeholder="40123456" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="errCode">
+          <p class="err" id="errCode" role="alert"></p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="inputFirstName">نام</label>
+            <input id="inputFirstName" name="firstName" type="text" placeholder="مثلاً محمدحسین" maxlength="40" autocomplete="off" aria-describedby="errFirstName">
+            <p class="err" id="errFirstName" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="inputLastName">نام خانوادگی</label>
+            <input id="inputLastName" name="lastName" type="text" placeholder="مثلاً ایرانی" maxlength="40" autocomplete="off" aria-describedby="errLastName">
+            <p class="err" id="errLastName" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <p><span class="q">قبل از شروع بدانید:</span> ترتیب گزینه‌های هر سوال برای هر دانشجو متفاوت است. بعد از رفتن به سوال بعد، امکان بازگشت به سوال قبلی وجود ندارد.</p>
+        </div>
+
+        <div class="start-actions">
+          <div class="meta-tags">
+            <span class="tag">۱۰ سوال</span>
+            <span class="tag">هر سوال ۱ نمره</span>
+            <span class="tag">نمره کل از ۱۰</span>
+          </div>
+          <button type="submit" class="btn primary" id="btnStart">شروع آزمون</button>
+        </div>
+      </form>
+
+      <p class="start-foot">آزمون پایان ارائه «بازار کار تعمیرات تخصصی سخت‌افزار لپ‌تاپ و مبانی آن»</p>
+    </div>
+  </section>
+
+  <!-- ============================ QUIZ ============================ -->
+  <section class="screen" id="screen-quiz" aria-labelledby="qText">
+    <div class="panel quiz-panel" id="quizPanel">
+      <span class="ghost-num" id="ghostNum" aria-hidden="true">۰۱</span>
+      <div class="q-head">
+        <div class="kicker" id="qKicker">سوال ۱ از ۱۰</div>
+        <div class="rule"></div>
+      </div>
+      <h2 class="q-text" id="qText"></h2>
+      <div class="options" id="options" role="radiogroup" aria-labelledby="qText"></div>
+      <div class="q-actions">
+        <span class="hint">برای انتخاب گزینه می‌توانید از کلیدهای ۱ تا ۴ استفاده کنید.</span>
+        <button type="button" class="btn primary" id="btnNext" disabled>سوال بعدی</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ RESULT ============================ -->
+  <section class="screen" id="screen-result" aria-labelledby="resultTitle">
+    <div class="panel result-panel">
+      <div class="kicker" id="resultKicker">پایان آزمون</div>
+      <h2 id="resultTitle" class="result-title">نتیجه آزمون</h2>
+
+      <div class="status" id="resultStatus" role="status" aria-live="polite"></div>
+
+      <div class="score-wrap" id="scoreWrap" hidden>
+        <div class="ring" id="scoreRing">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-bg" cx="100" cy="100" r="86"></circle>
+            <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"></circle>
+          </svg>
+          <div class="ring-center">
+            <span class="score-num" id="scoreNum">۰</span>
+            <span class="score-of" id="scoreOf">از ۱۰</span>
+          </div>
+        </div>
+        <p class="score-caption">نمره نهایی شما</p>
+      </div>
+
+      <div class="student-chip" id="resultStudent" hidden></div>
+
+      <div class="result-actions">
+        <button type="button" class="btn ghost" id="btnRestart">بازگشت به صفحه اول</button>
+        <button type="button" class="btn primary" id="btnRetry" hidden>تلاش مجدد برای ثبت</button>
+      </div>
+      <p class="result-note" id="resultNote"></p>
+    </div>
+  </section>
+
+</main>
+
+<dialog class="dialog" id="confirmDialog" aria-labelledby="confirmTitle">
+  <form method="dialog" class="dialog-card">
+    <h3 id="confirmTitle">ثبت نهایی پاسخ‌ها؟</h3>
+    <p>با زدن دکمه «ثبت نهایی»، پاسخ‌های شما ارسال و نمره‌تان محاسبه می‌شود. بعد از ثبت، امکان تغییر پاسخ‌ها یا شرکت مجدد وجود ندارد.</p>
+    <div class="dialog-actions">
+      <button value="confirm" class="btn primary" id="btnConfirmFinal">بله، ثبت نهایی</button>
+      <button value="cancel" class="btn ghost" id="btnCancelFinal">انصراف</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/config.js"></script>
+<script src="assets/questions.js"></script>
+<script src="assets/core.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
